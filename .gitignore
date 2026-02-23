@@ -1,0 +1,22 @@
+# Bağımlılıklar
+node_modules/
+
+# Build çıktıları
+frontend/dist/
+
+# SQLite veritabanı (Docker volume üzerinden host'ta saklanır, repo'ya dahil edilmez)
+backend/data/
+
+# Ortam değişkeni dosyaları
+.env
+.env.local
+
+# Log dosyaları
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

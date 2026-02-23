@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6, #e3f2fd, #e8f5e9);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    min-height: 100vh;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@layer components {
+
+  /* ── Glassmorphism kart ─────────────────────────────────── */
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-xl border border-white/50 rounded-2xl shadow-glass transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply bg-white/75 shadow-glass-lg -translate-y-1;
+  }
+
+  /* ── Glassmorphism panel (form, detay) ───────────────────── */
+  .glass-panel {
+    @apply bg-white/65 backdrop-blur-2xl border border-white/50 rounded-2xl shadow-glass;
+  }
+
+  /* ── Gradient birincil buton ─────────────────────────────── */
+  .btn-gradient {
+    @apply inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full font-semibold text-sm text-white shadow-glow-pink transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    background-size: 200% auto;
+  }
+
+  .btn-gradient:hover:not(:disabled) {
+    background-position: right center;
+    @apply scale-105 shadow-lg;
+    box-shadow: 0 0 24px rgba(236, 72, 153, 0.5);
+  }
+
+  /* ── İkincil cam buton ───────────────────────────────────── */
+  .btn-glass {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-medium text-sm bg-white/60 backdrop-blur text-slate-700 border border-white/60 hover:bg-white/80 hover:scale-105 transition-all duration-200 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* ── Tehlike cam buton ───────────────────────────────────── */
+  .btn-glass-danger {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-medium text-sm bg-red-50/70 backdrop-blur text-red-500 border border-red-200/60 hover:bg-red-100/80 hover:scale-105 transition-all duration-200 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* ── Form input (cam görünüm) ────────────────────────────── */
+  .glass-input {
+    @apply w-full px-4 py-2.5 rounded-xl bg-white/70 backdrop-blur-sm border border-white/60 text-slate-800 placeholder:text-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400/40 focus:border-purple-300 transition-all duration-150 shadow-sm;
+  }
+
+  /* ── Etiket ──────────────────────────────────────────────── */
+  .glass-label {
+    @apply block text-sm font-semibold text-slate-600 mb-1.5;
+  }
+
+  /* ── Kart şerit renkleri ─────────────────────────────────── */
+  .strip-mint {
+    background: linear-gradient(90deg, #34d399, #10b981);
+  }
+
+  .strip-violet {
+    background: linear-gradient(90deg, #a78bfa, #8b5cf6);
+  }
+
+  .strip-rose {
+    background: linear-gradient(90deg, #fb7185, #f43f5e);
+  }
+}
